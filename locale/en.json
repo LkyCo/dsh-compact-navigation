@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Compact sidebar and turn navigation",
+    "description": "On Windows desktop, narrow the sidebar, keep icons when collapsed and move turn marks to the right. Adjust sizes under General → Chat experience. Marks retain native visibility limits. Disable to restore the original layout."
+  }
+}

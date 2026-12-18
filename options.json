@@ -1,0 +1,14 @@
+{
+  "sidebarWidth": [240, 240, 300, 1, "左栏基准宽度", "Base sidebar width"],
+  "railWidth": [56, 44, 72, 1, "收起后的宽度", "Icon rail width"],
+  "sidePadding": [10, 6, 14, 1, "左右内边距", "Side padding"],
+  "navFont": [13, 11, 16, 0.5, "导航字号", "Navigation text"],
+  "sessionFont": [12.5, 11, 16, 0.5, "工作区与会话字号", "Workspace and session text"],
+  "timeFont": [9.5, 9, 13, 0.5, "列表时间字号", "Time label text"],
+  "sectionFont": [11.5, 10, 15, 0.5, "分区标题字号", "Section text"],
+  "brandFont": [15, 13, 18, 1, "品牌字号", "Brand text"],
+  "newHeight": [34, 30, 44, 1, "新会话按钮高度", "New session height"],
+  "navHeight": [32, 28, 44, 1, "导航行高", "Navigation height"],
+  "workspaceHeight": [30, 28, 42, 1, "工作区行高", "Workspace height"],
+  "sessionHeight": [28, 26, 42, 1, "会话行高", "Session height"]
+}

@@ -1,0 +1,29 @@
+# Local tooling and generated archives
+node_modules/
+.pnpm-store/
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak*
+*.tgz
+*.zip
+Thumbs.db
+.DS_Store
+
+# Never include local Harness data, credentials or desktop captures.
+.scratch/
+.dsh/
+profiles/
+sessions/
+attachments/
+.env*
+.credentials*
+.npmrc
+*.pem
+*.key
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif

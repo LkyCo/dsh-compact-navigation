@@ -1,0 +1,102 @@
+/* v5 · Windows Desktop. The native grid keeps both tracks and pointer capture.
+   Both columns share one signed adjustment, even when the right panel changes. */
+/* Guard the whole set with the same frame contract. Grid items stretch to the
+   space left after their margins. No rewritten grid or painted fake gutter. */
+html[data-windows-titlebar] [data-slot="root"] > [style*="--dsh-windows-sidebar-width"]:not([data-sidebar-drawer]):has(> [class*="_sidebarCol"] > [data-slot="sidebar"] > div):has(> [class*="_centerCol"]) {
+  --cn-native: var(--dsh-windows-sidebar-width);
+  --cn-width: max(240px, calc(var(--cn-sidebarWidth, 240px) + var(--cn-native) - 280px));
+  --cn-delta: calc(var(--cn-native) - var(--cn-width));
+  &[data-sidebar-collapsed] {
+    --cn-width: 0px;
+    &:has([data-slot="sidebar"] nav) { --cn-width: var(--cn-railWidth, 56px); }
+  }
+  & > [class*="_sidebarCol"] { margin-right: var(--cn-delta) !important; }
+  & > [class*="_centerCol"] { margin-left: calc(-1 * var(--cn-delta)) !important; }
+  & > [data-side="sidebar"] { left: var(--cn-width) !important; }
+  & > [class*="_sidebarCol"] > [data-slot="sidebar"] > div {
+    width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    --dsh-sidebar-inline-padding: var(--cn-sidePadding, 10px);
+    font-size: var(--cn-navFont, 13px);
+  }
+  /* Match the frame's easing only during a discrete toggle. */
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-animating]:not([data-dragging], [data-rightbar-instant], [data-rightbar-fullscreen]) > :is([class*="_sidebarCol"], [class*="_centerCol"]) {
+      transition: margin var(--ds-transition-duration-slow) var(--ds-ease-in-out);
+    }
+  }
+  &[data-sidebar-collapsed] [data-slot="sidebar"] > div {
+    padding: 8px 0 10px;
+    & [class*="_newSessionRow"] { margin: 0; }
+    & [class*="_scrollArea"] { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+    & nav { display: flex !important; flex-direction: column; align-items: center; margin: 0; gap: 4px; }
+    & nav button[class*="_panelRow"] { width: 36px; height: 36px; padding: 0; margin: 0; justify-content: center; }
+  }
+}
+
+html[data-windows-titlebar] [data-slot="sidebar"] > div:not([class*="_collapsed"]) {
+  & [class*="_brandName"] { font-size: var(--cn-brandFont, 15px); }
+  & button[class*="_newSession"] {
+    height: var(--cn-newHeight, 34px); padding: 4px 8px;
+    font-size: calc(var(--cn-navFont, 13px) - .5px);
+  }
+  & nav { gap: 3px; margin-bottom: 6px; }
+  & nav button[class*="_panelRow"] {
+    min-height: var(--cn-navHeight, 32px); padding-block: 4px;
+    font-size: var(--cn-navFont, 13px); line-height: 20px;
+  }
+  & [data-slot="sidebar.workspaces"] > div { --workspace-toolbar-height: 30px; --workspace-toolbar-gap: 2px; }
+  & [class*="_sectionLabel"] { font-size: var(--cn-sectionFont, 11.5px); line-height: 18px; }
+  & [data-row-key^="workspace:"] { height: var(--cn-workspaceHeight, 30px); }
+  & [data-row-key^="session:"] { height: var(--cn-sessionHeight, 28px); min-width: 0; }
+  & :is([data-row-key^="session:"], [data-row-key^="workspace:"]) [class*="_title"] {
+    font-size: var(--cn-sessionFont, 12.5px); line-height: 18px; min-width: 0;
+  }
+  & [data-row-key^="session:"] > [class*="_title"] { flex: 1 1 0%; margin-right: 6px; }
+  & [data-row-key^="session:"] > [class*="_rowResting"] { flex: none; margin-left: auto; white-space: nowrap; }
+  & [data-row-key^="session:"] [class*="_time"] { font-size: var(--cn-timeFont, 9.5px); line-height: 16px; }
+  & [class*="_footArea"] button[class*="_trigger"] { height: 36px; font-size: var(--cn-navFont, 13px); }
+}
+
+/* Move the native virtualized turn ruler, not the messages. Auto margin is
+   needed for sticky flex items; right:0 alone only works for absolute ones. */
+html[data-windows-titlebar] [data-conversation-variant="main"] div:has(+ [data-chat-aside]):has(> nav[aria-label]) {
+  left: auto !important;
+  right: 0 !important;
+  margin-left: auto;
+  align-self: flex-end;
+  & > nav {
+    left: auto !important;
+    right: 12px !important;
+    & button[data-index]::before, & button[data-index]:focus-visible::after {
+      left: auto; right: 0; transform-origin: right center;
+    }
+    & > [role="tooltip"] { left: auto !important; right: calc(100% + 10px); }
+  }
+  /* Docked summary reserves the outer gutter. Follow its end inset, and
+     keep the native narrow-container visibility thresholds and hit areas. */
+  &:has(+ [data-chat-aside] [data-session-panel="docked"]) {
+    --dsh-chat-end-inset: inherit;
+    margin-inline-end: calc(-1 * var(--dsh-chat-end-inset, 0px));
+    z-index: 10;
+  }
+  &:has(+ [data-chat-aside] [data-session-panel="overlay"]) { visibility: hidden; }
+}
+html[data-windows-titlebar] [data-conversation-variant="main"] div:has(> nav[aria-label]) + [data-chat-aside] [data-session-panel="docked"] {
+  --panel-edge: 46px;
+  min-width: 0;
+  max-width: calc(var(--dsh-chat-aside-gutter, 100%) - 86px);
+}
+
+.cn-prefs { padding: 14px 0; font-size: 14px; color: var(--dsw-alias-label-primary); }
+.cn-prefs summary { cursor: pointer; line-height: 22px; }
+.cn-prefs :is(p,span) { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); }
+.cn-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,204px),1fr)); gap: 10px 20px; margin: 14px 0; }
+.cn-fields label { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-size: 13px; }
+.cn-fields small { display: block; font-size: 11px; color: var(--dsw-alias-label-secondary); }
+.cn-prefs :is(input,button) { border-radius: var(--dsw-radius-sm); border: 1px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-base); color: inherit; padding: 5px 8px; font: inherit; }
+.cn-fields input { width: 74px; box-sizing: border-box; }
+.cn-prefs button { cursor: pointer; margin-right: 12px; }
+.cn-prefs button:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.cn-prefs :disabled { opacity: .55; cursor: default; }
