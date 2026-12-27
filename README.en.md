@@ -33,7 +33,7 @@ DSH updates may change layout attributes or selectors. Please [report issues](ht
 
 ## DSH 0.4 support
 
-`v1.2.0` targets DSH `0.4.0-rc.1`. The 0.4 sidebar and turn navigator still expose the `data-slot`, `data-sidebar-*` and `data-index` anchors. This release also removes the previous build-hash selectors and uses stable local class-name suffixes such as `sidebarCol`, `panelRow` and `rowResting`, so CSS Modules hash changes do not disable the layout.
+`v1.2.1` targets DSH `0.4.0-rc.1`. The 0.4 sidebar and turn navigator still expose the `data-slot`, `data-sidebar-*` and `data-index` anchors. This release also removes the previous build-hash selectors and uses stable local class-name suffixes such as `sidebarCol`, `panelRow` and `rowResting`, so CSS Modules hash changes do not disable the layout.
 
 ## Development
 

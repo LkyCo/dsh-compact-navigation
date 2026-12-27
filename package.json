@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-compact-navigation",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Compact Windows sidebar and right-aligned turn navigation for DeepSeek Harness.",
   "license": "MIT",
   "author": "LkyCo",

@@ -43,7 +43,7 @@
 
 ## DSH 0.4 适配
 
-`v1.2.0` 面向 DSH `0.4.0-rc.1`。0.4 的主侧栏/轮次导航结构仍保留原有 `data-slot`、`data-sidebar-*` 与 `data-index` 标记；本版本同时去掉了上一版遗留的构建哈希类名选择器，改用稳定的局部名后缀（例如 `sidebarCol`、`panelRow`、`rowResting`），避免 CSS Modules 哈希变化再次导致整套布局失效。
+`v1.2.1` 面向 DSH `0.4.0-rc.1`。0.4 的主侧栏/轮次导航结构仍保留原有 `data-slot`、`data-sidebar-*` 与 `data-index` 标记；本版本同时去掉了上一版遗留的构建哈希类名选择器，改用稳定的局部名后缀（例如 `sidebarCol`、`panelRow`、`rowResting`），避免 CSS Modules 哈希变化再次导致整套布局失效。
 
 ## 开发
 
