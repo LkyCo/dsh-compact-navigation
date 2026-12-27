@@ -8,7 +8,7 @@ The plugin keeps native resize and navigation controls. It uses the same sidebar
 
 ## Install
 
-Verified locally on DeepSeek Harness **Windows desktop 0.3.0-rc.4**. Other releases, browser mode and macOS have not been verified. No Better Sidebar or build step is required.
+Verified locally on DeepSeek Harness **Windows desktop 0.4.0-rc.1**. Other releases, browser mode and macOS have not been verified. No Better Sidebar or build step is required.
 
 1. [Download the ZIP](https://github.com/LkyCo/dsh-compact-navigation/archive/refs/heads/main.zip) and extract it to a permanent location, or run `git clone https://github.com/LkyCo/dsh-compact-navigation.git`.
 2. In DSH, open **Plugins → Add plugin** and select the folder containing `package.json` and `cordis.patch.yml`. If the installer accepts a Git URL, use `https://github.com/LkyCo/dsh-compact-navigation.git`.
@@ -30,6 +30,10 @@ Open **Settings → General → Chat experience → Compact sidebar and turn nav
 Drag the divider to resize. On a wide window, collapse and reopen with `Ctrl+B` to return to the base width. With defaults, the visual range is about 240–380 px; native widths below 280 px hit the 240 px floor. Turn marks may be hidden with fewer than two turns, insufficient space, or a temporary session overlay.
 
 DSH updates may change layout attributes or selectors. Please [report issues](https://github.com/LkyCo/dsh-compact-navigation/issues) with the DSH version, display scaling and reproduction steps. Redact personal information from screenshots.
+
+## DSH 0.4 support
+
+`v1.2.0` targets DSH `0.4.0-rc.1`. The 0.4 sidebar and turn navigator still expose the `data-slot`, `data-sidebar-*` and `data-index` anchors. This release also removes the previous build-hash selectors and uses stable local class-name suffixes such as `sidebarCol`, `panelRow` and `rowResting`, so CSS Modules hash changes do not disable the layout.
 
 ## Development
 

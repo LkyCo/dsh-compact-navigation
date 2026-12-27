@@ -18,7 +18,7 @@
 
 ## 安装
 
-适用于 **DeepSeek Harness Windows 桌面端**，本地验证版本为 `0.3.0-rc.4`。不依赖 Better Sidebar，不需要另外编译。尚未验证其他 DSH 版本、浏览器版或 macOS。
+适用于 **DeepSeek Harness Windows 桌面端**，本地验证版本为 `0.4.0-rc.1`。不依赖 Better Sidebar，不需要另外编译。尚未验证其他 DSH 版本、浏览器版或 macOS。
 
 1. 下载 [仓库 ZIP](https://github.com/LkyCo/dsh-compact-navigation/archive/refs/heads/main.zip) 并解压到准备长期保留的目录。也可使用 `git clone https://github.com/LkyCo/dsh-compact-navigation.git`。
 2. 在 DSH 打开 **插件 → 添加插件**，选择包含 `package.json` 和 `cordis.patch.yml` 的目录。若使用支持 Git 地址的安装入口，可输入 `https://github.com/LkyCo/dsh-compact-navigation.git`。
@@ -40,6 +40,10 @@
 - 拖动分隔线可调宽，常规宽窗口下按 `Ctrl+B` 收起再展开可回到基准值。默认视觉宽度范围约为 240–380 px；原生宽度低于 280 px 时会触及 240 px 下限。
 - 短线代表**对话轮次**，不会移动消息下方的发送时间。少于两轮、正文两侧空间不足或临时会话浮层打开时，短线可能隐藏。
 - 本插件使用 DSH 的布局属性和样式选择器。DSH 更新可能改变这些接口。遇到问题请在 [Issues](https://github.com/LkyCo/dsh-compact-navigation/issues) 提供 DSH 版本、系统缩放比例和复现步骤；截图请先遮盖私人信息。
+
+## DSH 0.4 适配
+
+`v1.2.0` 面向 DSH `0.4.0-rc.1`。0.4 的主侧栏/轮次导航结构仍保留原有 `data-slot`、`data-sidebar-*` 与 `data-index` 标记；本版本同时去掉了上一版遗留的构建哈希类名选择器，改用稳定的局部名后缀（例如 `sidebarCol`、`panelRow`、`rowResting`），避免 CSS Modules 哈希变化再次导致整套布局失效。
 
 ## 开发
 

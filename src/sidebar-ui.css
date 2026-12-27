@@ -2,7 +2,7 @@
    Both columns share one signed adjustment, even when the right panel changes. */
 /* Guard the whole set with the same frame contract. Grid items stretch to the
    space left after their margins. No rewritten grid or painted fake gutter. */
-html[data-windows-titlebar] [data-slot="root"] > [style*="--dsh-windows-sidebar-width"]:not([data-sidebar-drawer]):has(> [class*="_sidebarCol"] > [data-slot="sidebar"] > div):has(> [class*="_centerCol"]) {
+html[data-windows-titlebar] [data-slot="root"] > [style*="--dsh-windows-sidebar-width"]:not([data-sidebar-drawer]):has(> [class*="sidebarCol"] > [data-slot="sidebar"] > div):has(> [class*="centerCol"]) {
   --cn-native: var(--dsh-windows-sidebar-width);
   --cn-width: max(240px, calc(var(--cn-sidebarWidth, 240px) + var(--cn-native) - 280px));
   --cn-delta: calc(var(--cn-native) - var(--cn-width));
@@ -10,10 +10,10 @@ html[data-windows-titlebar] [data-slot="root"] > [style*="--dsh-windows-sidebar-
     --cn-width: 0px;
     &:has([data-slot="sidebar"] nav) { --cn-width: var(--cn-railWidth, 56px); }
   }
-  & > [class*="_sidebarCol"] { margin-right: var(--cn-delta) !important; }
-  & > [class*="_centerCol"] { margin-left: calc(-1 * var(--cn-delta)) !important; }
+  & > [class*="sidebarCol"] { margin-right: var(--cn-delta) !important; }
+  & > [class*="centerCol"] { margin-left: calc(-1 * var(--cn-delta)) !important; }
   & > [data-side="sidebar"] { left: var(--cn-width) !important; }
-  & > [class*="_sidebarCol"] > [data-slot="sidebar"] > div {
+  & > [class*="sidebarCol"] > [data-slot="sidebar"] > div {
     width: 100% !important;
     min-width: 0;
     box-sizing: border-box;
@@ -22,41 +22,41 @@ html[data-windows-titlebar] [data-slot="root"] > [style*="--dsh-windows-sidebar-
   }
   /* Match the frame's easing only during a discrete toggle. */
   @media (prefers-reduced-motion: no-preference) {
-    &[data-animating]:not([data-dragging], [data-rightbar-instant], [data-rightbar-fullscreen]) > :is([class*="_sidebarCol"], [class*="_centerCol"]) {
+    &[data-animating]:not([data-dragging], [data-rightbar-instant], [data-rightbar-fullscreen]) > :is([class*="sidebarCol"], [class*="centerCol"]) {
       transition: margin var(--ds-transition-duration-slow) var(--ds-ease-in-out);
     }
   }
   &[data-sidebar-collapsed] [data-slot="sidebar"] > div {
     padding: 8px 0 10px;
-    & [class*="_newSessionRow"] { margin: 0; }
-    & [class*="_scrollArea"] { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+    & [class*="newSessionRow"] { margin: 0; }
+    & [class*="scrollArea"] { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
     & nav { display: flex !important; flex-direction: column; align-items: center; margin: 0; gap: 4px; }
-    & nav button[class*="_panelRow"] { width: 36px; height: 36px; padding: 0; margin: 0; justify-content: center; }
+    & nav button[class*="panelRow"] { width: 36px; height: 36px; padding: 0; margin: 0; justify-content: center; }
   }
 }
 
-html[data-windows-titlebar] [data-slot="sidebar"] > div:not([class*="_collapsed"]) {
-  & [class*="_brandName"] { font-size: var(--cn-brandFont, 15px); }
-  & button[class*="_newSession"] {
+html[data-windows-titlebar] [data-slot="sidebar"] > div:not([class*="collapsed"]) {
+  & [class*="brandName"] { font-size: var(--cn-brandFont, 15px); }
+  & button[class*="newSession"] {
     height: var(--cn-newHeight, 34px); padding: 4px 8px;
     font-size: calc(var(--cn-navFont, 13px) - .5px);
   }
   & nav { gap: 3px; margin-bottom: 6px; }
-  & nav button[class*="_panelRow"] {
+  & nav button[class*="panelRow"] {
     min-height: var(--cn-navHeight, 32px); padding-block: 4px;
     font-size: var(--cn-navFont, 13px); line-height: 20px;
   }
   & [data-slot="sidebar.workspaces"] > div { --workspace-toolbar-height: 30px; --workspace-toolbar-gap: 2px; }
-  & [class*="_sectionLabel"] { font-size: var(--cn-sectionFont, 11.5px); line-height: 18px; }
+  & [class*="sectionLabel"] { font-size: var(--cn-sectionFont, 11.5px); line-height: 18px; }
   & [data-row-key^="workspace:"] { height: var(--cn-workspaceHeight, 30px); }
   & [data-row-key^="session:"] { height: var(--cn-sessionHeight, 28px); min-width: 0; }
-  & :is([data-row-key^="session:"], [data-row-key^="workspace:"]) [class*="_title"] {
+  & :is([data-row-key^="session:"], [data-row-key^="workspace:"]) [class*="title"] {
     font-size: var(--cn-sessionFont, 12.5px); line-height: 18px; min-width: 0;
   }
-  & [data-row-key^="session:"] > [class*="_title"] { flex: 1 1 0%; margin-right: 6px; }
-  & [data-row-key^="session:"] > [class*="_rowResting"] { flex: none; margin-left: auto; white-space: nowrap; }
-  & [data-row-key^="session:"] [class*="_time"] { font-size: var(--cn-timeFont, 9.5px); line-height: 16px; }
-  & [class*="_footArea"] button[class*="_trigger"] { height: 36px; font-size: var(--cn-navFont, 13px); }
+  & [data-row-key^="session:"] > [class*="title"] { flex: 1 1 0%; margin-right: 6px; }
+  & [data-row-key^="session:"] > [class*="rowResting"] { flex: none; margin-left: auto; white-space: nowrap; }
+  & [data-row-key^="session:"] [class*="time"] { font-size: var(--cn-timeFont, 9.5px); line-height: 16px; }
+  & [class*="footArea"] button[class*="trigger"] { height: 36px; font-size: var(--cn-navFont, 13px); }
 }
 
 /* Move the native virtualized turn ruler, not the messages. Auto margin is
