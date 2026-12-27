@@ -1,4 +1,4 @@
-/* v5 - Windows Desktop. The native grid keeps both tracks and pointer capture.
+/* v5 · Windows Desktop. The native grid keeps both tracks and pointer capture.
    Both columns share one signed adjustment, even when the right panel changes. */
 /* Guard the whole set with the same frame contract. Grid items stretch to the
    space left after their margins. No rewritten grid or painted fake gutter. */
